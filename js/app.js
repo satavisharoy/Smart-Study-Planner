@@ -245,7 +245,6 @@ function setupEventListeners(){
   });
 }
 
-// --- Initialize with sample data if none (only first time) ---
 function seedIfEmpty(){
   if(tasks.length === 0){
     const sample = [
@@ -263,7 +262,6 @@ function getISODate(daysFromNow){
   return d.toISOString().slice(0,10);
 }
 
-// --- Boot ---
 document.addEventListener('DOMContentLoaded', ()=>{
   setupEventListeners();
   loadTasks();
