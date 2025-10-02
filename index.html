@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Smart Study Planner</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1>Smart Study Planner</h1>
+      <p class="tag">Plan. Track. Succeed.</p>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <!-- Left column: form -->
+    <section class="panel">
+      <h2 id="form-title">Add a Task</h2>
+      <form id="task-form">
+        <input type="hidden" id="task-id" />
+
+        <label>Title
+          <input id="title" type="text" placeholder="e.g., Read DBMS chapter 5" required />
+        </label>
+
+        <label>Subject
+          <input id="subject" type="text" placeholder="e.g., DBMS / Maths" />
+        </label>
+
+        <label>Due date
+          <input id="due-date" type="date" required />
+        </label>
+
+        <label>Due time
+          <input id="due-time" type="time" />
+        </label>
+
+        <label>Priority
+          <select id="priority">
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+            <option value="low">Low</option>
+          </select>
+        </label>
+
+        <label>Notes (optional)
+          <textarea id="notes" rows="3" placeholder="Short notes..."></textarea>
+        </label>
+
+        <div class="form-row">
+          <button id="save-btn" class="btn">Add Task</button>
+          <button type="button" id="clear-btn" class="btn ghost">Clear</button>
+        </div>
+      </form>
+
+      <hr />
+
+      <div class="panel small">
+        <h3>Progress</h3>
+        <div class="progress-wrap">
+          <div id="progress-bar" class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100"></div>
+        </div>
+        <p id="progress-text">0 of 0 tasks completed</p>
+      </div>
+    </section>
+
+    <!-- Right column: tasks + filters -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Tasks</h2>
+        <div class="filters">
+          <input id="search" type="search" placeholder="Search title..." />
+          <select id="filter-subject">
+            <option value="">All subjects</option>
+          </select>
+          <select id="filter-status">
+            <option value="all">All</option>
+            <option value="pending">Pending</option>
+            <option value="completed">Completed</option>
+          </select>
+          <button id="clear-filters" class="btn small ghost">Clear filters</button>
+        </div>
+      </div>
+
+      <div id="tasks-list" class="tasks-list">
+        <!-- Task cards will be injected here -->
+      </div>
+
+      <div class="note">
+        Tip: Click the checkbox to mark complete. Use Edit to change details.
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>Made with ♥ • Smart Study Planner • LocalStorage</small>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
